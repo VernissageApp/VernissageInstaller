@@ -37,6 +37,19 @@ jobs:
         with:
           ref: ${{ env.RELEASE_TAG }}
 
+      - name: Read Swift version
+        if: runner.os == 'Linux'
+        id: swift-version
+        run: |
+          version="$(cat .swift-version)"
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Swift
+        if: runner.os == 'Linux'
+        uses: tryswift/setup-swift@v1
+        with:
+          swift-version: ${{ steps.swift-version.outputs.version }}
+
       - name: Show Swift version
         run: swift --version
 

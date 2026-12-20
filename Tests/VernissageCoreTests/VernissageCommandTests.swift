@@ -5,8 +5,8 @@ import Testing
 struct VernissageCommandTests {
     @Test
     func `Current version is formatted`() {
-        #expect(VernissageVersion.current == "0.1.8")
-        #expect(VernissageVersion.formatted == "vernissagectl 0.1.8")
+        #expect(VernissageVersion.current == "0.2.0")
+        #expect(VernissageVersion.formatted == "vernissagectl 0.2.0")
     }
 
     @Test
